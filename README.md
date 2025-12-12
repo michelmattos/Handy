@@ -46,6 +46,28 @@ The process is entirely local:
 
 For detailed build instructions including platform-specific requirements, see [BUILD.md](BUILD.md).
 
+### NixOS / Nix Flakes
+
+```bash
+# Run directly
+nix run github:cjpais/Handy
+
+# Install to profile
+nix profile install github:cjpais/Handy
+
+# Development shell
+nix develop github:cjpais/Handy
+```
+
+Or add to your flake.nix inputs:
+
+```nix
+{
+  inputs.handy.url = "github:cjpais/Handy";
+  # Add handy.packages.${system}.default to environment.systemPackages
+}
+```
+
 ## Architecture
 
 Handy is built as a Tauri application combining:
